@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Loja Oficial — Oblivion-CO Conquer 3.0 (Entrega Automática no Jogo)</title>
+  <meta name="description" content="Compre CPs, VIP, Dragon Balls, Pedras de Forja, Trajes e Montarias na Loja Oficial Oblivion-CO em Reais (R$) via PIX, Cartão ou Boleto com entrega automática no personagem!" />
+  <link rel="icon" type="image/jpeg" href="assets/logo.jpg" />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="stylesheet" href="css/shop.css" />
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="index.html">
+        <img src="assets/logo.jpg" alt="Oblivion-CO Conquer 3.0" />
+        <div class="brand-text">
+          <span class="brand-title">OBLIVION-CO 3.0</span>
+          <span class="brand-sub">Loja Oficial • Entrega Automática</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Início</a>
+        <a href="loja.html" style="color: var(--gold); font-weight: 800;">🛒 Loja Oficial</a>
+        <a href="index.html#ranking">Ranking</a>
+        <a href="index.html#downloads">Downloads</a>
+        <button id="openCartBtn" type="button" class="nav-cart-btn">
+          🛒 Meu Carrinho <span id="cartBadgeCount" class="cart-badge">0</span>
+        </button>
+        <a class="nav-cta" href="play.html">🎮 Jogar Online</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="shop-hero">
+    <div class="shop-hero-inner">
+      <div>
+        <div class="status-pill">
+          <span class="status-dot"></span>
+          <span>SHOPPING MALL OBLIVION-CO • PAGAMENTO EM REAIS (R$)</span>
+        </div>
+        <h1>Loja Oficial <span>Oblivion-CO</span></h1>
+        <p>
+          Adquira <strong>Conquer Points (CPs)</strong>, <strong>VIP</strong>, <strong>Dragon Balls</strong>, <strong>Pedras +5/+6/+8</strong>, <strong>Trajes</strong> e <strong>Montarias</strong> com pagamento seguro via <strong>Asaas (PIX, Cartão ou Boleto)</strong> e entrega <strong>100% automática</strong> direto no seu personagem dentro do jogo.
+        </p>
+        <div class="trust-badges">
+          <span class="trust-pill">⚡ PIX Instantâneo</span>
+          <span class="trust-pill">🎁 Entrega Automática Online/Offline</span>
+          <span class="trust-pill">🔒 Checkout Seguro Asaas</span>
+          <span class="trust-pill">🇧🇷 Suporte 100% PT-BR</span>
+        </div>
+      </div>
+
+      <div id="accountBox" class="account-box">
+        <h3>🔑 Carregando conta...</h3>
+      </div>
+    </div>
+  </section>
+
+  <main class="shop-shell">
+    <aside class="shop-sidebar">
+      <div class="sidebar-title">Categorias da Loja</div>
+      <div class="cat-list">
+        <button type="button" class="cat-btn active" data-cat="all">
+          <span>🏪 Todos os Produtos</span>
+          <span id="cnt-all" class="cat-count">0</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="cps">
+          <span>💎 Pacotes de CPs</span>
+          <span id="cnt-cps" class="cat-count">0</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="vip">
+          <span>⭐ VIP &amp; Benefícios</span>
+          <span id="cnt-vip" class="cat-count">0</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="forja">
+          <span>🔮 Forja &amp; Melhorias</span>
+          <span id="cnt-forja" class="cat-count">0</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="visual">
+          <span>👘 Trajes &amp; Montarias</span>
+          <span id="cnt-visual" class="cat-count">0</span>
+        </button>
+        <button type="button" class="cat-btn" data-cat="orders">
+          <span>📦 Meus Pedidos</span>
+          <span class="cat-count">Histórico</span>
+        </button>
+      </div>
+
+      <div class="sidebar-info">
+        <strong>Como funciona a entrega?</strong><br />
+        1. Faça login com sua conta do jogo.<br />
+        2. Escolha seus itens e pague via PIX, Cartão ou Boleto.<br />
+        3. Assim que confirmado, o servidor entrega automaticamente na sua conta/mochila!
+      </div>
+    </aside>
+
+    <section>
+      <div id="asaasNotice" class="notice-banner" style="display:none;"></div>
+
+      <div id="shopToolbar" class="shop-toolbar">
+        <input id="shopSearch" class="search-input" type="search" placeholder="🔎 Buscar CPs, VIP, Dragon Ball, +8 Stone, Garment..." />
+        <select id="shopSort" class="sort-select">
+          <option value="featured">Ordenar: Destaques</option>
+          <option value="price_asc">Menor Preço (R$)</option>
+          <option value="price_desc">Maior Preço (R$)</option>
+        </select>
+      </div>
+
+      <div id="productsGrid" class="products-grid">
+        <div style="grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;">Carregando catálogo oficial...</div>
+      </div>
+
+      <div id="ordersView" style="display:none;"></div>
+    </section>
+  </main>
+
+  <!-- Modal do Carrinho / Checkout Asaas -->
+  <div id="cartModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🛒 Meu Carrinho &amp; Pagamento</h3>
+        <button id="closeCartBtn" type="button" class="modal-close" aria-label="Fechar">&times;</button>
+      </div>
+      <div id="cartModalBody"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-links">
+      <a href="index.html">Início</a>
+      <a href="loja.html">Loja Oficial</a>
+      <a href="play.html">Jogar no Navegador</a>
+      <a href="index.html#downloads">Downloads</a>
+    </div>
+    <p><strong>Oblivion-CO — Conquer 3.0</strong> &copy; 2026 — Loja Oficial com Entrega Automática no Jogo</p>
+  </footer>
+
+  <script src="js/shop.js"></script>
+</body>
+</html>

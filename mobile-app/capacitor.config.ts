@@ -2,17 +2,16 @@ import type { CapacitorConfig } from '@capacitor/cli';
 
 const config: CapacitorConfig = {
   appId: 'br.com.oblivionco.mobile',
-  appName: 'Oblivion Conquer',
+  appName: 'Oblivion-CO 7032',
   webDir: 'www',
   server: {
-    // Carrega diretamente a interface web de producao do jogo
-    url: 'https://oblivionco.com.br/play.html',
     cleartext: false,
     androidScheme: 'https',
     allowNavigation: [
       'oblivionco.com.br',
       '*.oblivionco.com.br',
-      '*.supabase.co'
+      'github.com',
+      '*.githubusercontent.com'
     ]
   },
   android: {
@@ -23,7 +22,7 @@ const config: CapacitorConfig = {
   },
   plugins: {
     SplashScreen: {
-      launchShowDuration: 2200,
+      launchShowDuration: 1800,
       launchAutoHide: true,
       backgroundColor: '#07090f',
       androidSplashResourceName: 'splash',

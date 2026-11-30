@@ -2,38 +2,248 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Oblivion Conquer 2.0</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090f" />
+  <title>Oblivion-CO 7032 — Android Winlator Hub</title>
   <style>
+    :root {
+      --bg: #07090f;
+      --card: #111524;
+      --border: rgba(245, 185, 66, 0.28);
+      --gold: #f5b942;
+      --gold-light: #ffde91;
+      --burgundy: #7c1820;
+      --emerald: #22c55e;
+      --text: #f1f5fb;
+      --muted: #9aa5c4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      margin: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, rgba(124, 24, 32, 0.35), transparent 50%), var(--bg);
+      color: var(--text);
       min-height: 100vh;
+      padding: env(safe-area-inset-top) 16px 24px;
+    }
+    .topbar {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      background: #07090f;
-      color: #f1f5f9;
-      font-family: system-ui, sans-serif;
-      text-align: center;
-      padding: 24px;
+      justify-content: space-between;
+      padding: 12px 0 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
     }
-    h1 { color: #f5b942; margin-bottom: 10px; }
-    p { color: #94a3b8; max-width: 420px; margin-bottom: 20px; }
-    button {
-      background: linear-gradient(135deg, #f5b942, #d97706);
-      color: #111;
-      border: none;
-      border-radius: 10px;
-      padding: 12px 24px;
-      font-weight: 800;
-      font-size: 1rem;
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-badge {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--burgundy), #2d090d);
+      border: 2px solid var(--gold);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; color: var(--gold); font-size: 1.2rem;
     }
+    .brand h1 { font-size: 1.05rem; color: var(--gold); letter-spacing: 0.6px; }
+    .brand small { display: block; font-size: 0.72rem; color: var(--muted); }
+    .tabs {
+      display: flex; gap: 8px; flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: var(--card); border: 1px solid var(--border);
+      color: var(--text); padding: 8px 13px; border-radius: 10px;
+      font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--burgundy), #4a0d12);
+      border-color: var(--gold); color: var(--gold-light);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .card h2 { font-size: 1rem; color: var(--gold); margin-bottom: 8px; }
+    .card p, .card li { font-size: 0.85rem; color: var(--muted); line-height: 1.45; }
+    .card ul { padding-left: 18px; margin: 8px 0 12px; }
+    .btn {
+      display: block; width: 100%; text-align: center;
+      text-decoration: none; border: none; border-radius: 11px;
+      padding: 12px 14px; font-weight: 800; font-size: 0.9rem;
+      cursor: pointer; margin-top: 10px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--burgundy), #a11f2a);
+      border: 2px solid var(--gold); color: var(--gold-light);
+    }
+    .btn-gold { background: linear-gradient(135deg, #f5b942, #d97706); color: #111; }
+    .btn-green { background: linear-gradient(135deg, #22c55e, #15803d); color: #fff; }
+    .btn-dark { background: #1a2035; border: 1px solid var(--border); color: var(--text); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .field { margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .field input {
+      width: 100%; background: #090c15; border: 1px solid #252d47;
+      border-radius: 9px; padding: 10px 12px; color: #fff; font-size: 0.9rem;
+    }
+    .msg { font-size: 0.82rem; margin-top: 8px; min-height: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-top: 8px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.06); text-align: left; }
+    th { color: var(--gold); font-size: 0.76rem; text-transform: uppercase; }
+    code { color: var(--gold-light); background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; }
   </style>
 </head>
 <body>
-  <h1>⚔️ Oblivion Conquer 2.0</h1>
-  <p>Conectando ao servidor em <strong>oblivionco.com.br</strong>. Verifique sua conexão com a internet caso esta tela permaneça visível.</p>
-  <button onclick="location.href='https://oblivionco.com.br/play.html'">Tentar Novamente</button>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">O</div>
+      <div>
+        <h1>OBLIVION-CO 7032</h1>
+        <small>Android Hub • Winlator 11.2 • Servidor Brasil</small>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="winlator">🎮 Jogar (Winlator)</button>
+      <button class="tab-btn" data-tab="conta">⚔️ Criar Conta</button>
+      <button class="tab-btn" data-tab="loja">🛒 Loja Oficial</button>
+      <button class="tab-btn" data-tab="ranking">🏆 Ranking</button>
+    </div>
+  </header>
+
+  <!-- ABA 1: WINLATOR -->
+  <section id="tab-winlator" class="section active">
+    <div class="grid">
+      <div class="card">
+        <h2>🚀 Abrir Jogo no Winlator 11.2</h2>
+        <p>Rode o cliente oficial <strong>Oblivion-CO v7032</strong> localmente no seu Android sem lag de streaming, usando a mesma conta do PC.</p>
+        <a class="btn btn-primary" href="intent://#Intent;package=com.winlator;end">⚔️ ABRIR WINLATOR AGORA</a>
+        <a class="btn btn-green" href="https://github.com/brunodev85/winlator/releases/download/v11.2.0/Winlator_11.2.apk">📥 1. Baixar Winlator 11.2 (APK)</a>
+        <a class="btn btn-gold" href="https://oblivionco.com.br/assets/Oblivion-CO_7032.icp">🎮 2. Baixar Perfil Touch (.icp)</a>
+        <a class="btn btn-dark" href="https://stream.oblivionco.com.br/downloads/Oblivion-CO_Client_v7032_Instalador.exe">📦 3. Cliente v7032 Oficial</a>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Configuração do Contêiner DX8</h2>
+        <p>Crie um contêiner no Winlator 11.2 com estas opções exatas para o Conquer 3.0:</p>
+        <ul>
+          <li><strong>Resolução:</strong> <code>1024x768</code></li>
+          <li><strong>Driver Gráfico:</strong> <code>Turnip</code> (Snapdragon) ou <code>VirGL</code> (outros)</li>
+          <li><strong>DX Wrapper:</strong> <code>WineD3D</code> (DirectX 8)</li>
+          <li><strong>Box86/Box64 Preset:</strong> <code>Compatibility</code></li>
+          <li><strong>Áudio:</strong> <code>PulseAudio</code> • <strong>Windows:</strong> <code>Windows 7</code></li>
+          <li><strong>Pasta:</strong> extraia o cliente em <code>Download/Oblivion-CO</code> (<code>D:\Oblivion-CO</code>) e abra <code>Oblivion.exe</code></li>
+        </ul>
+        <p>Em <strong>Input Controls → Import Profile</strong>, importe o arquivo <code>Oblivion-CO_7032.icp</code> para ativar Pular (Ctrl), Atacar, Skill, HP/MP (F1–F6) e Chat!</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABA 2: CRIAR CONTA SQL -->
+  <section id="tab-conta" class="section">
+    <div class="card" style="max-width: 520px; margin: 0 auto;">
+      <h2>⚔️ Criar Conta Grátis (Banco SQL)</h2>
+      <p style="margin-bottom: 12px;">A mesma conta funciona no <strong>Android (Winlator)</strong> e no <strong>PC Windows</strong>.</p>
+      <form id="regForm">
+        <div class="field">
+          <label for="u">Usuário (4 a 16 letras, números ou _)</label>
+          <input id="u" type="text" required minlength="4" maxlength="16" pattern="[A-Za-z0-9_]+" placeholder="Ex: GuerreiroBR" />
+        </div>
+        <div class="field">
+          <label for="p">Senha (4 a 16 caracteres)</label>
+          <input id="p" type="password" required minlength="4" maxlength="16" placeholder="Digite sua senha" />
+        </div>
+        <div class="field">
+          <label for="e">E-mail (opcional)</label>
+          <input id="e" type="email" maxlength="64" placeholder="seuemail@exemplo.com" />
+        </div>
+        <button type="submit" class="btn btn-gold">✨ Cadastrar Conta Agora</button>
+        <div id="regMsg" class="msg"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ABA 3: LOJA OFICIAL -->
+  <section id="tab-loja" class="section">
+    <div class="card" style="max-width: 560px; margin: 0 auto; text-align: center;">
+      <h2>🛒 Loja Oficial Oblivion-CO (R$)</h2>
+      <p style="margin: 8px 0 14px;">Compre <strong>CPs, VIP, Dragon Balls, Pedras +5/+6/+8, Trajes e Montarias</strong> via PIX, Cartão ou Boleto (Asaas) com <strong>entrega automática</strong> direto no seu personagem dentro do jogo.</p>
+      <a class="btn btn-gold" href="https://oblivionco.com.br/loja.html">💎 Abrir Loja Oficial Oblivion-CO</a>
+      <a class="btn btn-dark" href="https://oblivionco.com.br">🌐 Abrir Site Oficial Completo</a>
+    </div>
+  </section>
+
+  <!-- ABA 4: RANKING -->
+  <section id="tab-ranking" class="section">
+    <div class="card">
+      <h2>🏆 Ranking Top 10 — Servidor Oblivion</h2>
+      <table>
+        <thead>
+          <tr><th>#</th><th>Personagem</th><th>Nível</th><th>Reborn</th></tr>
+        </thead>
+        <tbody id="rankBody">
+          <tr><td colspan="4" style="color: var(--muted);">Carregando ranking ao vivo...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <script>
+    const API = 'https://stream.oblivionco.com.br';
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+        document.querySelectorAll('.section').forEach((s) => s.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('tab-' + btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'ranking') loadRanking();
+      });
+    });
+
+    async function loadRanking() {
+      const tb = document.getElementById('rankBody');
+      try {
+        const r = await fetch(API + '/api/ranking?limit=10');
+        const d = await r.json();
+        if (!d.ok || !d.ranking || !d.ranking.length) {
+          tb.innerHTML = '<tr><td colspan="4">Nenhum personagem encontrado ainda.</td></tr>';
+          return;
+        }
+        tb.innerHTML = d.ranking.map((x, i) =>
+          `<tr><td><strong>${i + 1}</strong></td><td>${String(x.Name || '')}</td><td>${Number(x.Level || 0)}</td><td>${Number(x.Reborn || 0)}</td></tr>`
+        ).join('');
+      } catch (_) {
+        tb.innerHTML = '<tr><td colspan="4">Ranking indisponível no momento.</td></tr>';
+      }
+    }
+
+    document.getElementById('regForm').addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const msg = document.getElementById('regMsg');
+      msg.style.color = '#f5b942';
+      msg.textContent = 'Criando conta no servidor...';
+      try {
+        const res = await fetch(API + '/api/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: document.getElementById('u').value.trim(),
+            password: document.getElementById('p').value,
+            email: document.getElementById('e').value.trim()
+          })
+        });
+        const data = await res.json();
+        msg.style.color = data.ok ? '#4ade80' : '#f87171';
+        msg.textContent = data.message || (data.ok ? 'Conta criada com sucesso!' : 'Erro ao criar conta.');
+        if (data.ok) ev.target.reset();
+      } catch (_) {
+        msg.style.color = '#f87171';
+        msg.textContent = 'Erro de conexão com o servidor SQL.';
+      }
+    });
+  </script>
 </body>
 </html>
